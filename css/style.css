@@ -1,0 +1,324 @@
+/* ==========================================================================
+   style.css — โทนสีขาว-น้ำเงิน (White & Blue Theme) ตามภาพต้นแบบ UX/UI
+   วิทยาลัยอาชีวศึกษานครศรีธรรมราช (VCT)
+   ========================================================================== */
+
+:root {
+    /* Color Palette: โทนสีขาว-น้ำเงินตามแบบ */
+    --primary: #0066cc;          /* น้ำเงินหลัก */
+    --primary-hover: #0052a3;    /* น้ำเงินเข้ม */
+    --primary-dark: #003d7a;     /* กรมท่า */
+    --primary-light: #e8f3ff;    /* ฟ้านวลพื้นหลัง */
+    --primary-tint: #f4f9ff;     /* ฟ้าขาว */
+    --primary-border: #bcdcff;   /* ขอบฟ้าสดใส */
+    --primary-border-bold: #0056b3;
+
+    --success: #28a745;          /* เขียวสำเร็จ */
+    --success-light: #e6f9ed;    /* เขียวนวล */
+    --warning: #e67e22;          /* ส้มแจ้งเตือน */
+    --warning-light: #fef5ea;    /* ส้มนวล */
+    --danger: #dc3545;           /* แดงปัญหา */
+    --danger-light: #feecee;     /* แดงนวล */
+    --gray-badge: #838b95;       /* เทาสำหรับยังไม่มา */
+    --gray-badge-light: #f1f3f5;
+
+    --text-primary: #1e293b;     /* ตัวหนังสือหลัก */
+    --text-secondary: #576574;   /* ตัวหนังสือรอง */
+    --text-muted: #8395a7;       /* ตัวหนังสือจาง */
+    --bg-page: #f6faff;          /* พื้นหลังแอป */
+    --bg-surface: #ffffff;       /* พื้นหลังการ์ด */
+
+    /* Radiuses */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-pill: 9999px;
+
+    /* Shadows */
+    --shadow-soft: 0 4px 16px rgba(0, 86, 179, 0.08);
+    --shadow-card: 0 6px 20px rgba(0, 102, 204, 0.07);
+    --shadow-btn: 0 4px 12px rgba(0, 102, 204, 0.28);
+
+    /* Typography */
+    --font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Prompt", "Segoe UI", Roboto, sans-serif;
+}
+
+/* Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: var(--font-family);
+    font-size: 15px;
+    color: var(--text-primary);
+    background-color: #0b1329; /* พื้นหลังด้านนอก Desktop */
+    line-height: 1.45;
+}
+
+/* ภาชนะจำลอง iPhone (Mobile Frame Container) */
+.app-viewport {
+    width: 100%;
+    max-width: 412px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: var(--bg-page);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
+    overflow-x: hidden;
+}
+
+/* แถบแจ้งเตือนเงื่อนไข Mock Data */
+.mock-notice-bar {
+    background-color: #fff9db;
+    border-bottom: 1px solid #ffe066;
+    color: #92400e;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    z-index: 100;
+}
+
+/* แถบควบคุม Simulator Bar */
+.simulator-control-panel {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 6px 12px;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-bottom: 1px solid #1e293b;
+    z-index: 95;
+}
+
+.sim-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.role-pill-group {
+    display: flex;
+    background: #1e293b;
+    border-radius: var(--radius-pill);
+    padding: 2px;
+    gap: 2px;
+}
+
+.role-pill-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.role-pill-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.sim-toggle-btn {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #cbd5e1;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.sim-toggle-btn.active {
+    background: var(--warning);
+    color: #ffffff;
+    border-color: #b45309;
+}
+
+/* แถบจำลอง Status Bar ของ iPhone (07:00, Wifi, Battery) */
+.ios-status-bar {
+    height: 38px;
+    padding: 6px 18px 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    background: transparent;
+    z-index: 90;
+    user-select: none;
+}
+
+.ios-status-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* แถบ URL Browser Bar (attendance.vct.ac.th) ตามภาพ */
+.ios-browser-bar {
+    padding: 4px 16px 8px 16px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 90;
+}
+
+.ios-url-pill {
+    background: #e9f2fd;
+    border: 1px solid #d2e4f9;
+    border-radius: var(--radius-pill);
+    padding: 4px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #2b5687;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 85%;
+    max-width: 280px;
+    justify-content: center;
+}
+
+/* Header ของแอป */
+.app-header-nav {
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    z-index: 85;
+}
+
+.btn-header-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 700;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.header-top-pills {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.pill-tag-blue {
+    background: #e4f1ff;
+    color: #005bb5;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid #c7e1ff;
+}
+
+.pill-tag-notify {
+    background: #ff7900;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(255, 121, 0, 0.3);
+}
+
+/* Main Content Area */
+.app-content {
+    flex: 1;
+    padding: 8px 16px 88px 16px;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* Screen Views */
+.screen-view {
+    display: none;
+    animation: fadeIn 0.18s ease-in-out;
+}
+
+.screen-view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bottom Navigation Bar ตามภาพต้นแบบ */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 412px;
+    height: 64px;
+    background: #ffffff;
+    border-top: 1.5px solid #dcebfa;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 95;
+    padding: 0 6px;
+    box-shadow: 0 -4px 16px rgba(0, 70, 160, 0.04);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: 100%;
+    color: #8c9ba5;
+    font-size: 11px;
+    font-weight: 600;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: color 0.15s;
+    gap: 3px;
+}
+
+.nav-item svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2;
+}
+
+.nav-item.active {
+    color: var(--primary);
+    font-weight: 800;
+}

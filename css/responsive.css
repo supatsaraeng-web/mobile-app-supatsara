@@ -1,0 +1,43 @@
+/* ==========================================================================
+   responsive.css — การจัดสรรขนาดหน้าจอ (Mobile-First Frame)
+   ========================================================================== */
+
+/* หน้าจอคอมพิวเตอร์และแท็บเล็ต */
+@media (min-width: 600px) {
+    body {
+        padding: 24px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        background: radial-gradient(circle at top, #1e293b, #090d16);
+    }
+
+    .app-viewport {
+        border-radius: 44px;
+        border: 11px solid #1e293b;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+        height: 870px;
+        max-height: 94vh;
+        overflow-y: auto;
+    }
+
+    .bottom-nav {
+        position: absolute;
+        border-bottom-left-radius: 32px;
+        border-bottom-right-radius: 32px;
+    }
+
+    .app-viewport.expanded-desktop-view {
+        max-width: 1050px;
+        height: auto;
+        min-height: 92vh;
+        border-radius: 20px;
+        border: 3px solid #334155;
+    }
+
+    .app-viewport.expanded-desktop-view .bottom-nav {
+        max-width: 1050px;
+        border-radius: 0;
+    }
+}

@@ -1,0 +1,742 @@
+/* ============================================================
+   views.css — สไตล์เฉพาะแต่ละหน้าจอ
+   ============================================================ */
+
+/* ---------------- แถบค้นหา / ตัวกรอง (หน้ารายการ) ---------------- */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search > svg {
+  position: absolute;
+  left: 0.75rem;
+  width: 18px;
+  height: 18px;
+  color: var(--c-ink-3);
+  pointer-events: none;
+}
+
+.search__input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0.6rem 2.5rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: #fff;
+  color: var(--c-ink);
+  font: inherit;
+  font-size: var(--fs-base);
+  transition: border-color var(--dur), box-shadow var(--dur);
+}
+
+.search__input:focus {
+  outline: none;
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px rgba(27, 95, 214, 0.14);
+}
+
+.search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search__clear {
+  position: absolute;
+  right: 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-ink-3);
+  cursor: pointer;
+}
+
+.search__clear svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---- Chips กรองหมวดหมู่ ---- */
+.chips {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: #fff;
+  color: var(--c-ink-2);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--dur), color var(--dur), border-color var(--dur);
+}
+
+.chip:hover {
+  background: var(--c-surface-2);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: #fff;
+}
+
+/* ---- สวิตช์ "เฉพาะที่ว่าง" ---- */
+.switch-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.35rem 0.75rem;
+  align-self: flex-start;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: #fff;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink-2);
+  cursor: pointer;
+}
+
+.switch-line input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--c-primary);
+}
+
+.results-meta {
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink-3);
+}
+
+/* ---------------- การ์ดอุปกรณ์ (หน้ารายการ) ---------------- */
+.equip-grid {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+@media (min-width: 640px) {
+  .equip-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.equip-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-2);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color var(--dur), box-shadow var(--dur);
+}
+
+.equip-card:hover {
+  border-color: #c6d7f7;
+  box-shadow: var(--shadow-md);
+}
+
+.equip-card__link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.equip-card__link:active {
+  background: var(--c-surface-2);
+}
+
+.equip-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.equip-card__name {
+  color: var(--c-ink);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.equip-card__meta {
+  color: var(--c-ink-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.equip-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.equip-card__hint {
+  color: var(--c-ink-3);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.equip-card__chev {
+  color: #b9c2d2;
+  flex: none;
+  margin-top: 0.55rem;
+}
+
+.equip-card__chev svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---- Icon tile ---- */
+.icon-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+.icon-tile svg {
+  width: 22px;
+  height: 22px;
+}
+
+.icon-tile[data-cat="av"] {
+  background: #f1ebfe;
+  color: #6b3fd4;
+}
+
+.icon-tile[data-cat="network"] {
+  background: #e4f5ec;
+  color: var(--c-success);
+}
+
+.icon-tile[data-cat="office"] {
+  background: var(--c-warn-soft);
+  color: var(--c-warn);
+}
+
+.icon-tile--lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+
+.icon-tile--lg svg {
+  width: 28px;
+  height: 28px;
+}
+
+.page-foot {
+  margin-top: var(--sp-6);
+  color: var(--c-ink-3);
+  font-size: var(--fs-xs);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ---------------- หน้ารายละเอียดอุปกรณ์ ---------------- */
+.detail-hero {
+  margin-bottom: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-2);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-hero__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.detail-hero__name {
+  margin-bottom: 0.15rem;
+  font-size: var(--fs-md);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.detail-hero__meta {
+  color: var(--c-ink-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.detail-hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.avail {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px dashed var(--c-line);
+}
+
+.avail__num {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.avail__of {
+  color: var(--c-ink-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.bar {
+  height: 8px;
+  margin-top: 0.55rem;
+  border-radius: var(--r-pill);
+  background: var(--c-line-2);
+  overflow: hidden;
+}
+
+.bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--c-success);
+  transition: width 0.3s ease;
+}
+
+/* ---- รายการ key-value ---- */
+.kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.55rem 1rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.kv dt {
+  color: var(--c-ink-3);
+  white-space: nowrap;
+}
+
+.kv dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* ---- กำหนดการที่ถูกจอง ---- */
+.booking {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--c-line-2);
+  font-size: 0.875rem;
+}
+
+.booking:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.booking__range {
+  font-weight: 700;
+}
+
+.booking__qty {
+  flex: none;
+  color: var(--c-ink-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+/* ---- รายการอุปกรณ์ประกอบ / กติกา ---- */
+.tick-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.tick-list li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+.tick-list li svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--c-success);
+}
+
+.rule-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--c-ink-2);
+}
+
+.rule-list li + li {
+  margin-top: 0.35rem;
+}
+
+/* ---------------- ปุ่มหลักแบบติดล่าง ---------------- */
+.sticky-actions {
+  position: sticky;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8px);
+  z-index: 15;
+  display: grid;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+  padding: 0.6rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--c-line-2);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+}
+
+.action-note {
+  margin: 0;
+  color: var(--c-ink-3);
+  font-size: 0.6875rem;
+  text-align: center;
+  line-height: 1.45;
+}
+
+/* ---------------- ฟอร์มขอยืม ---------------- */
+.form-section {
+  margin-bottom: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-2);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: var(--sp-4);
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+.section-title__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c-primary);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+}
+
+.grid-2 {
+  display: grid;
+  gap: 0;
+}
+
+@media (min-width: 480px) {
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--sp-3);
+  }
+}
+
+/* ---- สรุปข้อมูล (dl) ---- */
+.summary {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.summary__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.summary__row dt {
+  flex: none;
+  color: var(--c-ink-3);
+}
+
+.summary__row dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.summary--dialog {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--c-line);
+}
+
+/* ---- กล่องสรุปข้อผิดพลาด ---- */
+.error-summary {
+  margin-bottom: var(--sp-3);
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #f3c9c4;
+  border-radius: var(--r-md);
+  background: var(--c-danger-soft);
+  color: #7d1a14;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.error-summary strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.error-summary ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.error-summary li + li {
+  margin-top: 0.2rem;
+}
+
+.error-summary button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------------- หน้ารายการคำขอของฉัน ---------------- */
+.req {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-2);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.req + .req {
+  margin-top: var(--sp-3);
+}
+
+.req__summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.req__summary::-webkit-details-marker {
+  display: none;
+}
+
+.req__chev {
+  flex: none;
+  margin-top: 0.55rem;
+  color: #b9c2d2;
+  transition: transform var(--dur);
+}
+
+.req__chev svg {
+  width: 18px;
+  height: 18px;
+}
+
+.req[open] .req__chev {
+  transform: rotate(180deg);
+}
+
+.req__body {
+  padding: 0 var(--sp-4) var(--sp-4);
+  border-top: 1px solid var(--c-line-2);
+  padding-top: var(--sp-3);
+}
+
+.req__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: var(--sp-3);
+}
+
+.req__actions .btn {
+  flex: 1;
+}
+
+/* ---------------- หน้าผลการบันทึกคำขอ ---------------- */
+.sent-hero {
+  padding: var(--sp-6) var(--sp-4);
+  text-align: center;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-2);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--sp-3);
+}
+
+.sent-hero__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--sp-3);
+  border-radius: 50%;
+  background: var(--c-warn-soft);
+  color: var(--c-warn);
+}
+
+.sent-hero__icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.sent-hero__title {
+  margin-bottom: 0.35rem;
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.sent-hero__text {
+  color: var(--c-ink-3);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.ref-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+  padding: 0.75rem 0.9rem;
+  border: 1px dashed var(--c-line);
+  border-radius: var(--r-sm);
+  background: var(--c-surface-2);
+  text-align: left;
+}
+
+.ref-box__label {
+  color: var(--c-ink-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.ref-box__value {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* ---------------- หน้าบัญชี ---------------- */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--c-primary);
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.profile__name {
+  font-size: var(--fs-md);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.profile__meta {
+  color: var(--c-ink-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: var(--sp-3);
+}

@@ -1,0 +1,704 @@
+/* ==========================================================================
+   components.css — สไตล์คอมโพเนนต์ตามรูป UI ทั้งหมด (โทนขาว-น้ำเงิน)
+   ========================================================================== */
+
+/* 1. ปุ่มทรง Pill มนกลม (Rounded Pill Buttons ตามแบบ) */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    user-select: none;
+    line-height: 1;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-blue {
+    background-color: var(--primary);
+    color: #ffffff;
+    box-shadow: var(--shadow-btn);
+}
+
+.btn-blue:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-outline-blue {
+    background-color: #ffffff;
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline-blue:hover {
+    background-color: var(--primary-light);
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+.btn-sm {
+    min-height: 34px;
+    padding: 6px 14px;
+    font-size: 12px;
+}
+
+/* 2. การ์ดพื้นขาวขอบฟ้านวล (Cards) */
+.card-vct {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--primary-border);
+    box-shadow: var(--shadow-card);
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    position: relative;
+}
+
+.card-vct-tint {
+    background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+    border: 1.5px solid #c7e1ff;
+}
+
+/* 3. สไตล์เฉพาะหน้าเข้าสู่ระบบ (WF-01 Login) */
+.login-page-wrapper {
+    background: linear-gradient(180deg, #dcf0ff 0%, #edf6ff 45%, #ffffff 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 0;
+}
+
+.login-top-hero {
+    text-align: center;
+    padding: 14px 16px 6px 16px;
+}
+
+.login-hero-illustration {
+    width: 140px;
+    height: 130px;
+    margin: 0 auto 10px auto;
+}
+
+.login-system-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: #0b2545;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+}
+
+.login-college-ribbon {
+    display: inline-block;
+    background: #0056b3;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 18px;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 2px 8px rgba(0, 86, 179, 0.35);
+    margin-bottom: 16px;
+}
+
+/* กล่องล็อกอินขอบน้ำเงินเข้มและมีหมวกปริญญาด้านบน */
+.login-box-card {
+    background: #ffffff;
+    border: 2px solid #004d99;
+    border-radius: 26px;
+    padding: 30px 20px 22px 20px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 60, 140, 0.12);
+    margin: 0 8px 16px 8px;
+}
+
+.login-grad-cap-badge {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 48px;
+    background: #004d99;
+    color: #ffffff;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 77, 153, 0.4);
+    border: 3px solid #ffffff;
+}
+
+.login-grad-cap-badge svg {
+    width: 24px;
+    height: 24px;
+}
+
+.login-box-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    text-align: center;
+    margin-bottom: 2px;
+}
+
+.login-box-subtitle {
+    font-size: 12px;
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.login-input-wrapper {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.login-input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #0066cc;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.login-input {
+    width: 100%;
+    height: 44px;
+    padding: 8px 40px 8px 38px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid #b8daff;
+    background: #fbfdff;
+    font-size: 14px;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.login-input:focus {
+    border-color: #0066cc;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+}
+
+.login-eye-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 16px;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.login-divider-text {
+    text-align: center;
+    font-size: 12px;
+    color: #8c9ba5;
+    margin: 12px 0 8px 0;
+}
+
+.login-footer-links {
+    text-align: center;
+    font-size: 12px;
+    color: #0066cc;
+    font-weight: 600;
+}
+
+.login-footer-links a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+.login-bottom-building-art {
+    width: 100%;
+    height: 105px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+/* 4. สไตล์หน้าแรก (WF-02 Participant Home) */
+.home-greeting-text {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 10px 0 12px 0;
+}
+
+.event-today-header-pill {
+    background: #e3f0ff;
+    color: #005bb5;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 14px;
+    border-radius: var(--radius-pill);
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.event-today-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.event-today-meta {
+    font-size: 12px;
+    color: #576574;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.event-today-status-amber {
+    font-size: 12px;
+    font-weight: 700;
+    color: #d97706;
+    margin-bottom: 12px;
+}
+
+/* แถบการ์ดแนวนอน "กิจกรรม/รอบของฉัน >" */
+.section-subhead-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 14px 0 8px 0;
+}
+
+.horizontal-scroll-container {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+}
+
+.horizontal-scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+.mini-event-card {
+    min-width: 170px;
+    background: #ffffff;
+    border: 1.5px solid #d4e7fc;
+    border-radius: 16px;
+    padding: 10px 12px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-soft);
+}
+
+.mini-event-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mini-event-time {
+    font-size: 11px;
+    color: #8c9ba5;
+}
+
+/* การ์ดเหรียญเกียรติยศ ชั่วโมงกิจกรรมสะสม */
+.accumulated-hours-card {
+    background: #ffffff;
+    border: 1.5px solid #d4e7fc;
+    border-radius: 18px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 14px;
+}
+
+.accumulated-medal-icon {
+    width: 36px;
+    height: 36px;
+    background: #0066cc;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.accumulated-hours-text {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0056b3;
+}
+
+/* 5. สไตล์หน้าสแกน (WF-04 Camera Scanner) */
+.camera-scanner-frame-box {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    background: #0b1120;
+    border-radius: 28px;
+    margin: 14px auto 16px auto;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.scanner-corner-brackets {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    border-radius: 16px;
+}
+
+/* มุมนีออนสีฟ้าสดใสรอบกรอบสแกน */
+.scanner-corner-brackets::before,
+.scanner-corner-brackets::after {
+    content: "";
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-color: #38bdf8;
+    border-style: solid;
+    pointer-events: none;
+}
+
+.scanner-corner-brackets::before {
+    top: 0;
+    left: 0;
+    border-width: 4px 0 0 4px;
+    border-top-left-radius: 14px;
+}
+
+.scanner-corner-brackets::after {
+    bottom: 0;
+    right: 0;
+    border-width: 0 4px 4px 0;
+    border-bottom-right-radius: 14px;
+}
+
+.scanner-extra-corner-1 {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    border-top: 4px solid #38bdf8;
+    border-right: 4px solid #38bdf8;
+    border-top-right-radius: 14px;
+}
+
+.scanner-extra-corner-2 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    border-bottom: 4px solid #38bdf8;
+    border-left: 4px solid #38bdf8;
+    border-bottom-left-radius: 14px;
+}
+
+.scanner-laser-cyan {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 2.5px;
+    background: #38bdf8;
+    box-shadow: 0 0 12px #38bdf8, 0 0 20px #0284c7;
+    animation: cyanLaser 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes cyanLaser {
+    0% { top: 15px; }
+    100% { top: 150px; }
+}
+
+/* 6. ตราประทับหยักสีเขียว (Success Seal) และ ตราประทับสีแดง (Error Seal) */
+.seal-rosette-wrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 16px auto 12px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seal-rosette-green {
+    width: 80px;
+    height: 80px;
+    background: #22c55e;
+    color: #ffffff;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: 900;
+    box-shadow: 0 6px 18px rgba(34, 197, 94, 0.4);
+    border: 4px solid #dcfce7;
+}
+
+.seal-rosette-red {
+    width: 80px;
+    height: 80px;
+    background: #ef4444;
+    color: #ffffff;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: 900;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4);
+    border: 4px solid #fee2e2;
+}
+
+.confetti-sparkle {
+    position: absolute;
+    font-size: 18px;
+    pointer-events: none;
+    animation: sparklePop 1.5s ease infinite alternate;
+}
+
+@keyframes sparklePop {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    100% { transform: scale(1.15); opacity: 1; }
+}
+
+/* 7. สถิติ 4 หมวด Dashboard สีทึบ (WF-09) ตาม Image 2 */
+.dashboard-4stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.dash-stat-solid-card {
+    border-radius: 16px;
+    padding: 14px 10px;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.dash-stat-blue   { background-color: #0265d2; }
+.dash-stat-green  { background-color: #2e9e44; }
+.dash-stat-orange { background-color: #cf7132; }
+.dash-stat-gray   { background-color: #838b95; }
+
+.dash-stat-title {
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0.95;
+    margin-bottom: 2px;
+}
+
+.dash-stat-count {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* 8. รายการผู้เข้าร่วมพร้อมรูปโปรไฟล์ */
+.attendee-row-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1.5px solid #e0edf9;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 6px rgba(0, 60, 140, 0.04);
+}
+
+.attendee-left-col {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.attendee-avatar-img {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-pill);
+    object-fit: cover;
+    border: 1.5px solid #b8daff;
+    flex-shrink: 0;
+}
+
+.attendee-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.attendee-sub {
+    font-size: 11px;
+    color: #64748b;
+}
+
+/* 9. ป้าย Pills ต่างๆ ตามแบบ */
+.status-pill-green {
+    background: #e6f9ed;
+    color: #198754;
+    border: 1px solid #bbf7d0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.status-pill-orange {
+    background: #fef5ea;
+    color: #d97706;
+    border: 1px solid #fde68a;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.status-pill-gray {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #cbd5e1;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.status-pill-navy {
+    background: #004d99;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* 10. กล่อง Dynamic QR ขอบวงเล็บสีฟ้า (Image 2, Screen 6) */
+.dynamic-qr-stage-card {
+    background: #ffffff;
+    border: 2px solid #bcdcff;
+    border-radius: 22px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    margin: 10px 0 14px 0;
+    position: relative;
+}
+
+.qr-bracket-holder {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-bracket-holder::before,
+.qr-bracket-holder::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-color: #38bdf8;
+    border-style: solid;
+    pointer-events: none;
+}
+
+.qr-bracket-holder::before {
+    top: -4px;
+    left: -4px;
+    border-width: 4px 0 0 4px;
+    border-top-left-radius: 12px;
+}
+
+.qr-bracket-holder::after {
+    bottom: -4px;
+    right: -4px;
+    border-width: 0 4px 4px 0;
+    border-bottom-right-radius: 12px;
+}
+
+.qr-timer-pill {
+    background: #e8f3ff;
+    color: #0056b3;
+    border: 1px solid #cce3ff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+/* 11. ฟอร์มและ Input คอนโทรล */
+.vct-select, .vct-input, .vct-textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid #b8daff;
+    background: #ffffff;
+    font-size: 13px;
+    color: #0f172a;
+    outline: none;
+}
+
+.vct-textarea {
+    border-radius: 16px;
+    min-height: 70px;
+}
+
+.vct-select:focus, .vct-input:focus, .vct-textarea:focus {
+    border-color: #0066cc;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
+}

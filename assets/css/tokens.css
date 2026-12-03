@@ -1,0 +1,84 @@
+/* ============================================================
+   tokens.css — ตัวแปรกลางของดีไซน์ (Design Tokens)
+   อ้างอิงข้อ 3.2 ของ supatsara-Design.md
+   - สีหลัก: น้ำเงิน  |  สถานะ: เขียว / เหลือง-ส้ม / แดง / เทา
+   - เนื้อหา >= 16px  |  touch target >= 44px
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- สีหลัก ---- */
+  --c-primary: #1b5fd6;
+  --c-primary-strong: #1749a7;
+  --c-primary-soft: #e9f0fe;
+  --c-primary-tint: #f4f7ff;
+
+  /* ---- ตัวอักษร ---- */
+  --c-ink: #131b2b;
+  --c-ink-2: #414d63;
+  --c-ink-3: #69748a;
+
+  /* ---- พื้นผิว ---- */
+  --c-bg: #eef1f6;
+  --c-surface: #ffffff;
+  --c-surface-2: #f7f9fc;
+  --c-line: #dbe1ec;
+  --c-line-2: #e8edf5;
+
+  /* ---- สีสถานะ (ต้องมีข้อความกำกับเสมอ ไม่ใช้สีเดี่ยว) ---- */
+  --c-success: #0a7548;
+  --c-success-soft: #e4f5ec;
+  --c-warn: #8f5502;
+  --c-warn-soft: #fdf0dc;
+  --c-danger: #a8231c;
+  --c-danger-soft: #fdeae8;
+  --c-info: #0b5b8a;
+  --c-info-soft: #e5f2fa;
+
+  /* ---- มุมโค้ง ---- */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+
+  /* ---- ระยะห่าง ---- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+
+  /* ---- ขนาดตัวอักษร ---- */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 1rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+
+  /* ---- โครงร่างหน้าจอ ---- */
+  --tap: 44px;
+  --tabbar-h: 60px;
+  --shell: 720px;
+
+  /* ---- เงา ---- */
+  --shadow-sm: 0 1px 2px rgba(19, 27, 43, 0.06), 0 1px 3px rgba(19, 27, 43, 0.05);
+  --shadow-md: 0 2px 6px rgba(19, 27, 43, 0.07), 0 8px 24px -12px rgba(19, 27, 43, 0.18);
+  --shadow-lg: 0 12px 40px -12px rgba(19, 27, 43, 0.28);
+
+  /* ---- ฟอนต์: ใช้ฟอนต์ในเครื่องก่อน ไม่พึ่ง CDN ---- */
+  --font: "IBM Plex Sans Thai", "Noto Sans Thai", "Sarabun", "Leelawadee UI",
+    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --dur: 0.18s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0s;
+  }
+}
